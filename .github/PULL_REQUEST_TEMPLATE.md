@@ -38,19 +38,19 @@ Changes Made
 
 Added
 
-- 
+-
 
 Changed
 
-- 
+-
 
 Removed
 
-- 
+-
 
 Fixed
 
-- 
+-
 
 ---
 
