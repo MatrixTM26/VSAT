@@ -20,4 +20,4 @@ Project maintainers may edit or remove content that violates this code and may l
 
 ## Reporting
 
-Report a conduct concern privately to the maintainers at [COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com). Include enough context to assess the concern; reports will be handled as confidentially as practical.
+Report a conduct concern privately to the maintainers at [CONTACT](mailto:anonymous.matrixtm26.dev@gmail.com). Include enough context to assess the concern; reports will be handled as confidentially as practical.
