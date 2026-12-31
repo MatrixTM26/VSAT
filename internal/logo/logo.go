@@ -31,18 +31,10 @@ func PrintBanner() {
 }
 
 func PrintSeparator() {
-    fmt.Println(color.C("  "+strings.Repeat(" ", 48), color.Dim))
+    fmt.Println(color.C("  " + strings.Repeat(" ", 48), color.Dim))
 }
 
-func PrintConfig(
-    Target, ResolvedIP string,
-    Port int,
-    Layer, Method, Protocol, JAProfile string,
-    Threads, Duration int,
-    ClusterMode bool,
-    Workers int,
-    UACount, RefCount int,
-) {
+func PrintConfig(Target, ResolvedIP string, Port int, Layer, Method, Protocol, JAProfile string, Threads, Duration int, ClusterMode bool, Workers int, UACount, RefCount int) {
     fmt.Println(color.B(color.C("  TARGET", color.Cyan)))
     fmt.Printf("  %-16s  %s\n", color.C("url", color.Dim), Target)
     fmt.Printf("  %-16s  %s:%d\n", color.C("resolved", color.Dim), ResolvedIP, Port)
@@ -57,10 +49,7 @@ func PrintConfig(
     fmt.Printf("  %-16s  %d\n", color.C("threads", color.Dim), Threads)
     fmt.Printf("  %-16s  %ds\n", color.C("duration", color.Dim), Duration)
     if ClusterMode {
-        fmt.Printf("  %-16s  %s\n",
-            color.C("cluster", color.Dim),
-            color.C(fmt.Sprintf("%d total goroutines", Workers), color.Yellow),
-        )
+        fmt.Printf("  %-16s  %s\n", color.C("cluster", color.Dim), color.C(fmt.Sprintf("%d total goroutines", Workers), color.Yellow))
     }
     fmt.Println()
 }
@@ -77,26 +66,15 @@ func PrintLive(S monitor.Snapshot, Duration int) {
 
     Width := 40
     Filled := int(float64(Pct) / 100.0 * float64(Width))
-    Bar := strings.Repeat("█", Filled) + strings.Repeat("░", Width-Filled)
+    Bar := strings.Repeat("█", Filled) + strings.Repeat("░", Width - Filled)
 
     RPS := fmtRate(S.RPS)
     BPS := fmtBytes(S.BPS)
 
-    fmt.Printf(
-        "\r  %s  %s%%  %s  %s  %s",
-        color.C(Bar, color.Red),
-        color.C(fmt.Sprintf("%3d", Pct), color.White),
-        color.C(RPS+" req/s", color.Yellow),
-        color.C(BPS+"/s", color.Cyan),
-        color.C(fmt.Sprintf("%d sent", S.Total), color.Green),
-    )
+    fmt.Printf("\r  %s  %s%%  %s  %s  %s", color.C(Bar, color.Red), color.C(fmt.Sprintf("%3d", Pct), color.White), color.C(RPS + " req/s", color.Yellow), color.C(BPS + "/s", color.Cyan), color.C(fmt.Sprintf("%d sent", S.Total), color.Green))
 }
 
-func PrintSummary(
-    Target, Method, Layer, Protocol, JAProfile string,
-    Threads, Duration int,
-    S monitor.Snapshot,
-) {
+func PrintSummary(Target, Method, Layer, Protocol, JAProfile string, Threads, Duration int, S monitor.Snapshot) {
     fmt.Println()
     fmt.Println()
     fmt.Println(color.B(color.C("  SUMMARY", color.Magenta)))
@@ -130,11 +108,11 @@ func fmtBytes(B float64) string {
     case B < 1024:
         return fmt.Sprintf("%.0fB", B)
     case B < 1048576:
-        return fmt.Sprintf("%.1fKB", B/1024)
+        return fmt.Sprintf("%.1fKB", B / 1024)
     case B < 1073741824:
-        return fmt.Sprintf("%.1fMB", B/1048576)
+        return fmt.Sprintf("%.1fMB", B / 1048576)
     default:
-        return fmt.Sprintf("%.2fGB", B/1073741824)
+        return fmt.Sprintf("%.2fGB", B / 1073741824)
     }
 }
 
@@ -142,5 +120,5 @@ func fmtRate(N float64) string {
     if N < 1000 {
         return fmt.Sprintf("%.1f", N)
     }
-    return fmt.Sprintf("%.2fk", N/1000)
+    return fmt.Sprintf("%.2fk", N / 1000)
 }

@@ -11,13 +11,13 @@ import (
 )
 
 type DemonArgs struct {
-    Target      string
-    Method      string
-    Layer       string
-    Protocol    string
-    JAProfile   string
-    Threads     int
-    Duration    int
+    Target string
+    Method string
+    Layer string
+    Protocol string
+    JAProfile string
+    Threads int
+    Duration int
     ClusterMode bool
 }
 
@@ -55,16 +55,9 @@ func PrintHelp() {
 
 func ask(R *bufio.Reader, Label, Default string) string {
     if Default != "" {
-        fmt.Printf("  %s %s[%s%s%s] %s»%s ",
-            color.B(color.C(Label, color.BrightGreen)),
-            color.Dim, color.Cyan, Default, color.Reset+color.Dim,
-            color.Yellow, color.Cyan,
-        )
+        fmt.Printf("  %s %s[%s%s%s] %s»%s ", color.B(color.C(Label, color.BrightGreen)), color.Dim, color.Cyan, Default, color.Reset + color.Dim, color.Yellow, color.Cyan)
     } else {
-        fmt.Printf("  %s %s»%s ",
-            color.B(color.C(Label, color.BrightGreen)),
-            color.Yellow, color.Cyan,
-        )
+        fmt.Printf("  %s %s»%s ", color.B(color.C(Label, color.BrightGreen)), color.Yellow, color.Cyan)
     }
     Line, _ := R.ReadString('\n')
     fmt.Print(color.Reset)
@@ -74,15 +67,11 @@ func ask(R *bufio.Reader, Label, Default string) string {
 func RunPrompt() DemonArgs {
     R := bufio.NewReader(os.Stdin)
     Args := DemonArgs{
-        Protocol:  "H1",
+        Protocol: "H1",
         JAProfile: "Chrome",
     }
 
-    fmt.Printf("  %s  %s  %s\n",
-        color.B(color.C("Y", color.Green))+" start",
-        color.B(color.C("N", color.Red))+" exit",
-        color.B(color.C("H", color.Yellow))+" help",
-    )
+    fmt.Printf("  %s  %s  %s\n", color.B(color.C("Y", color.Green))+" start", color.B(color.C("N", color.Red))+" exit", color.B(color.C("H", color.Yellow))+" help")
     fmt.Println()
 
     for {
@@ -125,7 +114,7 @@ func RunPrompt() DemonArgs {
         if L7Methods[MethodRaw] || L4Methods[MethodRaw] || L3Methods[MethodRaw] {
             break
         }
-        fmt.Println(color.C("  ! unknown method: "+MethodRaw, color.Red))
+        fmt.Println(color.C("  ! unknown method: " + MethodRaw, color.Red))
     }
     Args.Method = MethodRaw
 

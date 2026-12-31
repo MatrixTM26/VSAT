@@ -14,17 +14,17 @@ import (
 type WorkerFunc func(Cfg *methods.Config, Stop <-chan struct{})
 
 type Executor struct {
-    Cfg         *methods.Config
-    Threads     int
-    Duration    int
+    Cfg *methods.Config
+    Threads int
+    Duration int
     ClusterMode bool
 }
 
 func NewExecutor(Cfg *methods.Config, Threads, Duration int, ClusterMode bool) *Executor {
     return &Executor{
-        Cfg:         Cfg,
-        Threads:     Threads,
-        Duration:    Duration,
+        Cfg: Cfg,
+        Threads: Threads,
+        Duration: Duration,
         ClusterMode: ClusterMode,
     }
 }

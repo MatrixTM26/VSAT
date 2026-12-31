@@ -22,25 +22,25 @@ func main() {
 
     R, Err := Resolve(Args.Target)
     if Err != nil {
-        fmt.Println(color.C("  ! "+Err.Error(), color.Red))
+        fmt.Println(color.C("  ! " + Err.Error(), color.Red))
         os.Exit(1)
     }
 
-    UAs  := LoadFile("config/UA.txt", DefaultUserAgents)
+    UAs := LoadFile("config/UA.txt", DefaultUserAgents)
     Refs := LoadFile("config/Referers.txt", DefaultReferers)
 
     Cfg := &methods.Config{
-        IP:        R.IP,
-        Port:      R.Port,
-        Host:      R.Host,
-        Path:      R.Path,
-        Scheme:    R.Scheme,
-        Protocol:  Args.Protocol,
+        IP: R.IP,
+        Port: R.Port,
+        Host: R.Host,
+        Path: R.Path,
+        Scheme: R.Scheme,
+        Protocol: Args.Protocol,
         JAProfile: Args.JAProfile,
-        Method:    Args.Method,
+        Method: Args.Method,
         UserAgents: UAs,
-        Referers:   Refs,
-        Stats:     &methods.Stats{},
+        Referers: Refs,
+        Stats: &methods.Stats{},
     }
 
     Workers := Args.Threads
@@ -48,13 +48,7 @@ func main() {
         Workers = Args.Threads * runtime.NumCPU()
     }
 
-    logo.PrintConfig(
-        R.Target, R.IP, R.Port,
-        Args.Layer, Args.Method, Args.Protocol, Args.JAProfile,
-        Args.Threads, Args.Duration,
-        Args.ClusterMode, Workers,
-        len(UAs), len(Refs),
-    )
+    logo.PrintConfig(R.Target, R.IP, R.Port, Args.Layer, Args.Method, Args.Protocol, Args.JAProfile, Args.Threads, Args.Duration, Args.ClusterMode, Workers, len(UAs), len(Refs))
 
     fmt.Println(color.C("  launching vsat...", color.Green))
     fmt.Println()
@@ -81,8 +75,8 @@ func main() {
     }()
 
     select {
-        case <-Done:
-        case <-Sig:
+    case <-Done:
+    case <-Sig:
         fmt.Println()
         fmt.Println(color.C("  ! interrupted", color.Yellow))
     }
@@ -93,8 +87,5 @@ func main() {
     Final := LastSnap
     SnapMu.Unlock()
 
-    logo.PrintSummary(
-        R.Target, Args.Method, Args.Layer, Args.Protocol, Args.JAProfile,
-        Args.Threads, Args.Duration, Final,
-    )
+    logo.PrintSummary(R.Target, Args.Method, Args.Layer, Args.Protocol, Args.JAProfile, Args.Threads, Args.Duration, Final)
 }

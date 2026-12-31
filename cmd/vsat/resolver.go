@@ -12,10 +12,10 @@ import (
 type Resolved struct {
     Target string
     Scheme string
-    Host   string
-    IP     string
-    Port   int
-    Path   string
+    Host string
+    IP string
+    Port int
+    Path string
 }
 
 func Resolve(Target string) (Resolved, error) {
@@ -32,8 +32,8 @@ func Resolve(Target string) (Resolved, error) {
     R := Resolved{
         Target: Raw,
         Scheme: U.Scheme,
-        Host:   U.Hostname(),
-        Path:   U.Path,
+        Host: U.Hostname(),
+        Path: U.Path,
     }
     if R.Path == "" {
         R.Path = "/"

@@ -17,16 +17,11 @@ func RandomString(Length int) string {
 }
 
 func RandomIP() string {
-    return fmt.Sprintf("%d.%d.%d.%d",
-        rand.Intn(254)+1,
-        rand.Intn(254)+1,
-        rand.Intn(254)+1,
-        rand.Intn(254)+1,
-    )
+    return fmt.Sprintf("%d.%d.%d.%d", rand.Intn(254)+1, rand.Intn(254)+1, rand.Intn(254)+1, rand.Intn(254)+1)
 }
 
 func RandomInt(Min, Max int) int {
-    return Min + rand.Intn(Max-Min+1)
+    return Min + rand.Intn(Max - Min + 1)
 }
 
 func RandomBytes(N int) []byte {
@@ -37,8 +32,8 @@ func RandomBytes(N int) []byte {
 
 func CalculateChecksum(Data []byte) uint16 {
     Sum := 0
-    for I := 0; I+1 < len(Data); I += 2 {
-        Sum += int(binary.BigEndian.Uint16(Data[I : I+2]))
+    for I := 0; I + 1 < len(Data); I += 2 {
+        Sum += int(binary.BigEndian.Uint16(Data[I : I + 2]))
     }
     if len(Data)%2 != 0 {
         Sum += int(Data[len(Data)-1]) << 8

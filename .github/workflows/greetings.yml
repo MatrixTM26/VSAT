@@ -1,22 +1,22 @@
 name: Greetings
 
 on:
-  issues:
-    types: [opened]
-  pull_request_target:
-    types: [opened]
+    issues:
+        types: [opened]
+    pull_request_target:
+        types: [opened]
 
 permissions: {}
 
 jobs:
-  greeting:
-    runs-on: ubuntu-latest
-    permissions:
-      issues: write
-      pull-requests: write
-    steps:
-      - uses: actions/first-interaction@v3
-        with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-          issue-message: "Thanks for opening your first issue. We appreciate your contribution!"
-          pr-message: "Thanks for opening your first pull request. We appreciate your contribution!"
+    greeting:
+        runs-on: ubuntu-latest
+        permissions:
+            issues: write
+            pull-requests: write
+        steps:
+            - uses: actions/first-interaction@v3
+              with:
+                  repo-token: ${{ secrets.GITHUB_TOKEN }}
+                  issue-message: "Thanks for opening your first issue. We appreciate your contribution!"
+                  pr-message: "Thanks for opening your first pull request. We appreciate your contribution!"

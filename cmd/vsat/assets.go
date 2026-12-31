@@ -16,7 +16,7 @@ var DefaultUserAgents = []string{
 }
 
 var DefaultReferers = []string{
-    "https://www.google.com/search?q=" ,
+    "https://www.google.com/search?q=",
     "https://www.bing.com/search?q=",
     "https://duckduckgo.com/?q=",
     "https://search.yahoo.com/search?p=",
@@ -31,21 +31,45 @@ var DefaultReferers = []string{
 }
 
 var L7Methods = map[string]bool{
-    "GET": true, "POST": true, "PUT": true, "HEAD": true,
-    "DELETE": true, "PATCH": true, "OPTIONS": true,
-    "CONNECT": true, "TRACE": true, "RANDOM": true,
-    "SLOWLORIS": true, "SLOWPOST": true, "SLOWREAD": true,
+    "GET": true,
+    "POST": true,
+    "PUT": true,
+    "HEAD": true,
+    "DELETE": true,
+    "PATCH": true,
+    "OPTIONS": true,
+    "CONNECT": true,
+    "TRACE": true,
+    "RANDOM": true,
+    "SLOWLORIS": true,
+    "SLOWPOST": true,
+    "SLOWREAD": true,
     "RUDY": true,
 }
 
 var L4Methods = map[string]bool{
-    "TCP": true, "SYN": true, "ACK": true, "RST": true,
-    "FIN": true, "XMAS": true, "PSH": true, "URG": true,
-    "NULL": true, "SYNACK": true, "UDP": true, "UDP-FRAG": true,
-    "DNS-AMP": true, "NTP-AMP": true, "SSDP-AMP": true,
-    "MEMCACHED": true, "CHARGEN": true, "FRAGGLE": true,
+    "TCP": true,
+    "SYN": true,
+    "ACK": true,
+    "RST": true,
+    "FIN": true,
+    "XMAS": true,
+    "PSH": true,
+    "URG": true,
+    "NULL": true,
+    "SYNACK": true,
+    "UDP": true,
+    "UDP-FRAG": true,
+    "DNS-AMP": true,
+    "NTP-AMP": true,
+    "SSDP-AMP": true,
+    "MEMCACHED": true,
+    "CHARGEN": true,
+    "FRAGGLE": true,
 }
 
 var L3Methods = map[string]bool{
-    "ICMP": true, "SMURF": true, "PING": true,
+    "ICMP": true,
+    "SMURF": true,
+    "PING": true,
 }

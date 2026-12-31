@@ -9,8 +9,8 @@ import (
 
 type JA3Profile struct {
     Ciphers []uint16
-    Curves  []tls.CurveID
-    ALPN    []string
+    Curves []tls.CurveID
+    ALPN []string
 }
 
 var Profiles = map[string]JA3Profile{
@@ -85,13 +85,13 @@ func CreateJA3Socket(IP string, Port int, Scheme, Host, Protocol, JAProfile stri
     }
 
     TLSCfg := &tls.Config{
-        ServerName:         Host,
+        ServerName: Host,
         InsecureSkipVerify: true,
-        MinVersion:         tls.VersionTLS12,
-        MaxVersion:         tls.VersionTLS13,
-        CipherSuites:       Profile.Ciphers,
-        CurvePreferences:   Profile.Curves,
-        NextProtos:         ALPN,
+        MinVersion: tls.VersionTLS12,
+        MaxVersion: tls.VersionTLS13,
+        CipherSuites: Profile.Ciphers,
+        CurvePreferences: Profile.Curves,
+        NextProtos: ALPN,
     }
 
     TLSConn := tls.Client(RawConn, TLSCfg)
